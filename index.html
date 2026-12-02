@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PT Maju Jaya Digital</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      line-height: 1.7;
+    }
+
+    nav {
+      background: #102b50;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    nav strong { font-size: 20px; }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 12px;
+      font-size: 14px;
+    }
+
+    header {
+      background: linear-gradient(135deg,#102b50,#2563a5);
+      color: white;
+      padding: 90px 8%;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: clamp(30px,6vw,48px);
+      margin-bottom: 15px;
+    }
+
+    header p { max-width: 650px; margin: auto; }
+
+    .btn {
+      display: inline-block;
+      background: #fbbf24;
+      color: #102b50;
+      padding: 12px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      margin-top: 25px;
+      font-weight: bold;
+    }
+
+    section { padding: 60px 8%; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #102b50;
+      font-size: 28px;
+    }
+
+    .about {
+      text-align: center;
+      max-width: 750px;
+      margin: auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px #00000010;
+    }
+
+    .card h3 { color: #2563a5; margin-bottom: 10px; }
+
+    #status {
+      text-align: center;
+      color: #64748b;
+      margin-bottom: 15px;
+    }
+
+    .contact {
+      background: #eaf1f9;
+      text-align: center;
+    }
+
+    footer {
+      background: #102b50;
+      color: white;
+      text-align: center;
+      padding: 22px;
+    }
+
+    @media(max-width:600px) {
+      nav { justify-content: center; }
+      nav a { margin: 0 5px; }
+      header { padding: 65px 7%; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <strong>MAJU JAYA</strong>
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <h1 id="companyName">PT MAJU JAYA DIGITAL</h1>
+    <p id="description">
+      Solusi teknologi dan layanan digital untuk masa depan bisnis Anda.
+    </p>
+    <a href="#services" class="btn">Lihat Layanan</a>
+  </header>
+
+  <section id="about">
+    <h2 class="section-title">Tentang Kami</h2>
+    <div class="about">
+      <p id="aboutDescription">
+        Kami adalah perusahaan yang bergerak di bidang teknologi digital.
+      </p>
+      <h3 style="margin-top:25px">Visi</h3>
+      <p id="vision">Menjadi perusahaan teknologi terpercaya.</p>
+      <h3 style="margin-top:20px">Misi</h3>
+      <p id="mission">Memberikan layanan digital berkualitas.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="section-title">Layanan Kami</h2>
+    <p id="status">Menghubungkan database...</p>
+    <div class="grid" id="serviceList">
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Pembuatan website profesional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 class="section-title">Hubungi Kami</h2>
+    <p id="address">Bandung, Indonesia</p>
+    <p id="phone">081234567890</p>
+    <p id="email">info@majujaya.com</p>
+  </section>
+
+  <footer>
+    © 2026 PT Maju Jaya Digital. All Rights Reserved.
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://hwggenwqfsoukqbuoaiz.supabase.co/rest/v1/';
+    const SUPABASE_KEY = 'sb_publishable_pOarN2hrgZv7sa6HEegLDg_E1NpDfCa';
+
+    const db = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    async function loadWebsite() {
+      const status = document.getElementById('status');
+
+      try {
+        const { data: company, error: companyError } =
+          await db.from('company_profile')
+          .select('*').limit(1).maybeSingle();
+
+        if (companyError) throw companyError;
+
+        if (company) {
+          document.getElementById('companyName').textContent = company.name;
+          document.getElementById('description').textContent = company.description || '';
+          document.getElementById('aboutDescription').textContent = company.description || '';
+          document.getElementById('vision').textContent = company.vision || '';
+          document.getElementById('mission').textContent = company.mission || '';
+          document.getElementById('address').textContent = company.address || '';
+          document.getElementById('phone').textContent = company.phone || '';
+          document.getElementById('email').textContent = company.email || '';
+        }
+
+        const { data: services, error: serviceError } =
+          await db.from('services').select('*');
+
+        if (serviceError) throw serviceError;
+
+        const list = document.getElementById('serviceList');
+        list.innerHTML = '';
+
+        services.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const title = document.createElement('h3');
+          title.textContent = item.name;
+
+          const description = document.createElement('p');
+          description.textContent = item.description || '';
+
+          card.append(title, description);
+          list.appendChild(card);
+        });
+
+        status.textContent = 'Data berhasil dimuat dari Supabase.';
+      } catch (error) {
+        status.textContent = 'Gagal mengambil data: ' + error.message;
+      }
+    }
+
+    loadWebsite();
+  </script>
+
+</body>
+</html>
